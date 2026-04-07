@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>A-List Brands | Premium Footwear Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            color: #1a1e2b;
+            overflow-x: hidden;
+        }
+        
+         ::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border-radius: 10px;
+        }
+        /* ===== SIDEBAR - ULTRA MOBILE FRIENDLY ===== */
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(10, 12, 18, 0.98), rgba(20, 22, 32, 0.98));
+            backdrop-filter: blur(12px);
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 8px 0 32px rgba(0, 0, 0, 0.15);
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, #ffd700, #d4af37);
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding: 0 20px;
+        }
+        
+        .sidebar ul li {
+            margin: 24px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .sidebar ul li a {
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            padding: 10px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        
+        .sidebar ul li a i {
+            font-size: 1.3rem;
+            transition: transform 0.3s;
+        }
+        
+        .sidebar ul li a:hover {
+            color: #d4af37;
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .sidebar ul li a.active {
+            color: #d4af37;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), transparent);
+            border-left: 3px solid #d4af37;
+        }
+        /* ===== HEADER ===== */
+        
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 260px;
+            right: 0;
+            background: linear-gradient(135deg, #0a0c12, #14161f);
+            color: white;
+            text-align: center;
+            padding: 1rem 1rem;
+            z-index: 1050;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 5vw, 2rem);
+            font-weight: 800;
+            letter-spacing: 2px;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .main-header span {
+            background: linear-gradient(135deg, #fff, #d4af37, #ffd966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        /* ===== MAIN CONTAINER ===== */
+        
+        .main-container {
+            margin-left: 260px;
+            margin-top: 85px;
+            margin-bottom: 70px;
+            padding: 1.5rem 1.5rem 2rem;
+            min-height: 70vh;
+            transition: all 0.3s ease;
+        }
+        /* Hero Section */
+        
+        .hero-section {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: auto;
+            min-height: 220px;
+            max-height: 450px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 1.5rem;
+            color: white;
+        }
+        
+        .hero-overlay h2 {
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+        }
+        
+        .feature-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.9);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+        }
+        /* Gallery Grid - Mobile First */
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #ffd700);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.5s;
+            background: #f8f8f8;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.03);
+        }
+        
+        .card-content {
+            padding: 1rem;
+            text-align: center;
+            background: white;
+        }
+        
+        .shoe-letter {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            background: linear-gradient(135deg, #f9f3e0, #fff);
+            border-radius: 50%;
+            margin-bottom: 6px;
+        }
+        
+        .shoe-name {
+            font-weight: 700;
+            font-size: clamp(0.85rem, 3vw, 1rem);
+            margin-top: 6px;
+            color: #2c3e2f;
+        }
+        /* Customer Message Box */
+        
+        .customer-message-box {
+            background: linear-gradient(135deg, #1e3c1e, #2e7d32);
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+            color: white;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #d4af37;
+        }
+        
+        .customer-message-box p {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        
+        .customer-message-box i {
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 0.8rem;
+            display: inline-block;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+        
+        .contact-wrapper {
+            max-width: 650px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .premium-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: clamp(1.2rem, 4vw, 2rem);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: #fefefe;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-group textarea {
+            border-radius: 20px;
+            resize: vertical;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #d4af37;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border: none;
+            color: #1a1e2b;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .info-banner {
+            background: linear-gradient(135deg, #f9f3e0, #fff4e6);
+            border-radius: 24px;
+            padding: clamp(1rem, 4vw, 1.3rem);
+            text-align: center;
+            margin: 1.8rem 0;
+            border-left: 4px solid #d4af37;
+        }
+        
+        .premium-footer {
+            position: fixed;
+            bottom: 0;
+            left: 260px;
+            right: 0;
+            background: linear-gradient(90deg, #0a2f0a, #1e4a1e, #2e7d32);
+            color: white;
+            text-align: center;
+            padding: 0.7rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: clamp(12px, 3vw, 25px);
+            flex-wrap: wrap;
+            font-size: clamp(0.65rem, 2.5vw, 0.8rem);
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a1e2b;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .back-btn:hover {
+            background: #d4af37;
+            color: #1a1e2b;
+            transform: translateX(-4px);
+        }
+        
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 6vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, #1e3c1e, #2e7d32);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        /* ===== SUPERIOR MOBILE RESPONSIVENESS ===== */
+        
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 220px;
+            }
+            .main-header {
+                left: 220px;
+            }
+            .main-container {
+                margin-left: 220px;
+                padding: 1.2rem;
+            }
+            .premium-footer {
+                left: 220px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                justify-content: center;
+                padding: 8px 0;
+                position: fixed;
+                top: 0;
+                left: 0;
+                border-right: none;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+                background: linear-gradient(135deg, rgba(10, 12, 18, 0.98), rgba(20, 22, 32, 0.98));
+                z-index: 1100;
+            }
+            .sidebar ul {
+                display: flex;
+                gap: 15px;
+                padding: 0 12px;
+                margin: 0;
+            }
+            .sidebar ul li {
+                margin: 0;
+            }
+            .sidebar ul li a {
+                font-size: 0.9rem;
+                padding: 6px 14px;
+                gap: 6px;
+            }
+            .sidebar ul li a i {
+                font-size: 1rem;
+            }
+            .sidebar ul li a.active {
+                border-left: none;
+                border-bottom: 2px solid #d4af37;
+                background: transparent;
+            }
+            .main-header {
+                left: 0;
+                top: 58px;
+                font-size: 1.2rem;
+                padding: 0.6rem;
+            }
+            .main-container {
+                margin-left: 0;
+                margin-top: 115px;
+                padding: 1rem;
+                margin-bottom: 65px;
+            }
+            .premium-footer {
+                left: 0;
+                padding: 0.6rem;
+                gap: 12px;
+            }
+            .hero-overlay h2 {
+                font-size: 1.2rem;
+            }
+            .hero-overlay p {
+                font-size: 0.8rem;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.2rem;
+            }
+            .product-card img {
+                height: 210px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .sidebar ul {
+                gap: 8px;
+            }
+            .sidebar ul li a {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+            }
+            .sidebar ul li a i {
+                font-size: 0.85rem;
+            }
+            .main-header {
+                top: 52px;
+                font-size: 1rem;
+                padding: 0.5rem;
+            }
+            .main-container {
+                margin-top: 105px;
+                padding: 0.8rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .product-card img {
+                height: 200px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .features-grid div {
+                padding: 1.2rem !important;
+            }
+            .features-grid i {
+                font-size: 1.8rem !important;
+            }
+            .features-grid h3 {
+                font-size: 1rem;
+            }
+            .features-grid p {
+                font-size: 0.8rem;
+            }
+            .customer-message-box {
+                padding: 1.2rem;
+            }
+            .premium-footer span {
+                font-size: 0.65rem;
+            }
+            .back-btn {
+                padding: 6px 14px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .sidebar ul li a span {
+                display: none;
+            }
+            .sidebar ul li a i {
+                margin: 0;
+                font-size: 1.1rem;
+            }
+            .sidebar ul li a {
+                padding: 6px 10px;
+            }
+            .main-header {
+                top: 48px;
+                font-size: 0.9rem;
+            }
+            .main-container {
+                margin-top: 98px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="#" data-page="home" class="nav-link active"><i class="fas fa-home"></i> <span>Home</span></a></li>
+            <li><a href="#" data-page="products" class="nav-link"><i class="fas fa-shoe-prints"></i> <span>Collection</span></a></li>
+            <li><a href="#" data-page="contact" class="nav-link"><i class="fas fa-headset"></i> <span>Contact</span></a></li>
+        </ul>
+    </div>
+    <div class="main-header">
+        <span>A-LIST BRANDS</span> <i class="fas fa-crown" style="font-size: clamp(0.9rem,4vw,1.2rem); color:#d4af37;"></i>
+    </div>
+    <div class="main-container" id="appRoot"></div>
+    <div class="premium-footer">
+        <span><i class="far fa-copyright"></i> 2026 A-List Brands</span>
+        <span><i class="fas fa-truck-fast"></i> Free Shipping</span>
+        <span><i class="fab fa-whatsapp"></i> +254 745 758 394</span>
+        <span><i class="fas fa-credit-card"></i> Secure Payments</span>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ========== PREMIUM SHOE COLLECTION - SHOES E, G, K REMOVED ==========
+        // Removed: E (BLUE PUMA), G (GRAY FORCER), K (AQUA WATER)
+        // INTERCHANGED NAMES: I and L swapped
+        // Previously: I = UNIQUE CLARKS, L = SKELENTONE WALLABEES
+        // Now: I = SKELENTONE WALLABEES, L = UNIQUE CLARKS
+        const shoeCollection = [{
+                letter: "A",
+                name: "BLACK JORDAN",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\blackJordaan.png"
+            }, {
+                letter: "B",
+                name: "BROWN FORCER",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\brownforcer.png"
+            }, {
+                letter: "C",
+                name: "AIRFORCE",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\Home .png"
+            }, {
+                letter: "D",
+                name: "JESHI FORCE",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\jeshi.png"
+            },
+            // E removed - BLUE PUMA
+            {
+                letter: "F",
+                name: "ORANGE JORDAN",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\orangejordan.png"
+            },
+            // G removed - GRAY FORCER
+            {
+                letter: "H",
+                name: "RED PUMA",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\redpuma.png"
+            },
+            // I now gets the name that was previously L (SKELENTONE WALLABEES)
+            {
+                letter: "I",
+                name: "WHITE WALLABEES",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\whiteclarks.png"
+            }, {
+                letter: "J",
+                name: "VANS CLASSIC",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\vans.png"
+            },
+            // K removed - AQUA WATER
+            // L now gets the name that was previously I (UNIQUE CLARKS)
+            {
+                letter: "L",
+                name: "UNIQUE CLARKS",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\uniqueCalrks.png"
+            }, {
+                letter: "M",
+                name: "WHITE ADIDAS",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\whitepuma.png"
+            }, {
+                letter: "N",
+                name: "GOLD WALLABEES",
+                realImg: "C:\\Users\\User\\Documents\\Austin\\yellow.png"
+            }
+        ];
+
+        const heroImage = "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=1400&h=600&fit=crop";
+        let currentPage = 'home';
+
+        function navigateTo(page) {
+            if (page === 'home') renderHome();
+            else if (page === 'products') renderProducts();
+            else if (page === 'contact') renderContact();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            updateActiveNav();
+            if (window.AOS) setTimeout(() => AOS.refresh(), 150);
+        }
+
+        function updateActiveNav() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function renderHome() {
+            currentPage = 'home';
+            const container = document.getElementById('appRoot');
+            container.innerHTML = `
+                <div data-aos="fade-up" class="hero-section">
+                    <img class="hero-image" src="${heroImage}" alt="Premium Footwear Collection" loading="eager">
+                    <div class="hero-overlay">
+                        <h2>Step Into Excellence</h2>
+                        <p>Discover the finest curated footwear collection</p>
+                        <div class="feature-badge"><i class="fas fa-gem"></i> Limited Edition Drops</div>
+                    </div>
+                </div>
+                <div class="features-grid" data-aos="fade-up" data-aos-delay="100">
+                    <div style="background: linear-gradient(135deg, #d4af37, #b8860b); padding: 1.5rem; border-radius: 24px; text-align: center; color: white;">
+                        <i class="fas fa-shipping-fast" style="font-size: 2rem;"></i>
+                        <h3 style="margin-top: 0.8rem; font-size: 1.1rem;">Free Shipping</h3>
+                        <p style="font-size: 0.85rem;">On orders worldwide</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #2c3e2f, #1e4a1e); padding: 1.5rem; border-radius: 24px; text-align: center; color: white;">
+                        <i class="fas fa-undo-alt" style="font-size: 2rem;"></i>
+                        <h3 style="margin-top: 0.8rem; font-size: 1.1rem;">Easy Returns</h3>
+                        <p style="font-size: 0.85rem;">Hassle-free exchange</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #1a1e2b, #2d2f3a); padding: 1.5rem; border-radius: 24px; text-align: center; color: white;">
+                        <i class="fas fa-medal" style="font-size: 2rem;"></i>
+                        <h3 style="margin-top: 0.8rem; font-size: 1.1rem;">Authentic Guarantee</h3>
+                        <p style="font-size: 0.85rem;">100% genuine premium</p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" class="info-banner">
+                    <i class="fas fa-tag" style="font-size: 1.8rem; color: #d4af37;"></i>
+                    <h3 style="margin: 0.5rem 0;">New Arrivals Weekly</h3>
+                    <p>Sign up for exclusive drops and early access</p>
+                    <button onclick="navigateTo('products')" class="btn-primary" style="width: auto; margin-top: 0.8rem; display: inline-flex;">Explore Collection →</button>
+                </div>
+            `;
+        }
+
+        function renderProducts() {
+            currentPage = 'products';
+            const container = document.getElementById('appRoot');
+            let galleryHtml = `
+                <button onclick="navigateTo('home')" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</button>
+                <h1 class="page-title" data-aos="fade-up">Premium Collection</h1>
+                <p style="text-align: center; color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;" data-aos="fade-up">${shoeCollection.length} Exclusive Models • Premium Quality • Limited Stock</p>
+                <div class="gallery-grid">
+            `;
+            shoeCollection.forEach((shoe, index) => {
+                let imgPath = shoe.realImg.replace(/\\/g, '/');
+                galleryHtml += `
+                    <div class="product-card" data-aos="fade-up" data-aos-delay="${Math.min(index * 35, 400)}">
+                        <img src="${imgPath}" alt="${shoe.name}" loading="lazy" 
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500&h=500&fit=crop';">
+                        <div class="card-content">
+                            <div class="shoe-letter">${shoe.letter}</div>
+                            <div class="shoe-name">${shoe.name}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            galleryHtml += `
+                </div>
+                <div class="customer-message-box" data-aos="fade-up">
+                    <i class="fas fa-heart"></i>
+                    <p>
+                        Dear customers, if there is any shoe you would like to purchase, simply send us a message through our Contact Form. 
+                        Please indicate the letter assigned to the shoe along with your size. 
+                        We look forward to serving you again. We truly value your support — thank you!
+                    </p>
+                </div>
+                <div class="info-banner" data-aos="fade-up">
+                    <i class="fas fa-shopping-cart" style="font-size: 1.8rem; color: #d4af37;"></i>
+                    <h3 style="margin: 0.5rem 0;">How to Order Your Favorite Kicks</h3>
+                    <p>Simply note the <strong>LETTER (A, B, C, D, F, H, I, J, L, M, N)</strong> of your desired shoe along with your size, then <strong>contact us via WhatsApp</strong> or the contact form. Our team will confirm availability within minutes!</p>
+                    <button onclick="navigateTo('contact')" class="btn-primary" style="width: auto; margin-top: 0.8rem; display: inline-flex;"><i class="fab fa-whatsapp"></i> Order Now</button>
+                </div>
+            `;
+            container.innerHTML = galleryHtml;
+        }
+
+        function renderContact() {
+            currentPage = 'contact';
+            const container = document.getElementById('appRoot');
+            // Updated WhatsApp number: +254 745 758 394 (without spaces in URL)
+            const whatsappBusinessNumber = "254745758394";
+            container.innerHTML = `
+                <button onclick="navigateTo('home')" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</button>
+                <h1 class="page-title" data-aos="fade-up">Contact Our Team</h1>
+                <div class="contact-wrapper" data-aos="fade-up" data-aos-delay="100">
+                    <div class="premium-card">
+                        <div style="text-align: center; margin-bottom: 1.2rem;">
+                            <i class="fab fa-whatsapp" style="font-size: 2.5rem; color: #25D366;"></i>
+                            <h3 style="margin-top: 0.5rem;">WhatsApp Concierge</h3>
+                            <p style="font-size: 0.85rem;">Fastest way to place your order</p>
+                        </div>
+                        <form id="whatsappForm">
+                            <div class="form-group">
+                                <input type="text" id="customerName" placeholder="Full Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="customerEmail" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="customerMessage" rows="4" placeholder="Example: I want Shoe 'A' (Black Jordan) in size 42. Also interested in 'N' Gold Wallabees. Please confirm availability." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+                        </form>
+                        <div style="margin-top: 1.2rem; text-align: center; font-size: 0.8rem; color: #666;">
+                            <i class="fas fa-clock"></i> Response within 5 minutes<br>
+                            <i class="fas fa-phone-alt"></i> Call: +254 745 758 394
+                        </div>
+                    </div>
+                </div>
+                <div class="info-banner" data-aos="fade-up">
+                    <i class="fas fa-info-circle"></i>
+                    <p>When ordering, please mention the shoe <strong>LETTER</strong> (A, B, C, D, F, H, I, J, L, M, N) and your preferred <strong>SIZE</strong>. We'll handle the rest!</p>
+                </div>
+            `;
+
+            const form = document.getElementById('whatsappForm');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('customerName').value.trim();
+                    const email = document.getElementById('customerEmail').value.trim();
+                    const message = document.getElementById('customerMessage').value.trim();
+                    if (!name || !email || !message) {
+                        alert('Please fill in all fields');
+                        return;
+                    }
+                    // Using the updated business number
+                    const phone = whatsappBusinessNumber;
+                    const orderText = `🛍️ *NEW ORDER - A-LIST BRANDS*%0A%0A👤 *Name:* ${encodeURIComponent(name)}%0A📧 *Email:* ${encodeURIComponent(email)}%0A💬 *Order Details:*%0A${encodeURIComponent(message)}%0A%0A---%0APlease confirm availability. Thank you!`;
+                    const whatsappUrl = `https://wa.me/${phone}?text=${orderText}`;
+                    window.open(whatsappUrl, '_blank');
+                    form.reset();
+                    alert('WhatsApp opened! Send your order request directly.');
+                });
+            }
+        }
+
+        function initNavigation() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    navigateTo(page);
+                });
+            });
+        }
+
+        window.navigateTo = navigateTo;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({
+                duration: 600,
+                once: true,
+                offset: 60,
+                disable: false
+            });
+            renderHome();
+            initNavigation();
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (window.AOS) AOS.refresh();
+                }, 200);
+            });
+        });
+    </script>
+</body>
+
+</html>
